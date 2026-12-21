@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FinanzPilot">
+<link rel="manifest" href="manifest.webmanifest">
+<title>FinanzPilot</title>
+<style>
+:root{color-scheme:dark;--bg:#090d0b;--panel:#131a16;--panel2:#1a241e;--line:#28352d;--muted:#91a096;--green:#61df91;--red:#ff7777;--white:#f4faf5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 14px;position:sticky;top:0;background:#090d0bf2;backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid #1b261f}
+.brand{font-size:13px;color:var(--green);font-weight:800;letter-spacing:1.6px}.top{display:flex;align-items:center;justify-content:space-between}.top h1{margin:5px 0 0;font-size:27px}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 11px;color:var(--muted);font-size:12px}
+main{padding:16px;max-width:760px;margin:auto}.view{display:none}.view.active{display:block}.hero{background:linear-gradient(135deg,#193c29,#14231a 70%);border:1px solid #31563e;border-radius:22px;padding:20px;margin-bottom:14px}.eyebrow{color:#b4d7bf;font-size:12px}.big{font-size:34px;font-weight:800;letter-spacing:-1px;margin:8px 0}.sub{color:#b4c6b9;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}.card .label{font-size:12px;color:var(--muted)}.value{font-size:19px;font-weight:750;margin-top:8px;overflow-wrap:anywhere}.green{color:var(--green)}.red{color:var(--red)}h2{font-size:18px;margin:22px 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.list{display:flex;flex-direction:column;gap:8px}.item{display:flex;align-items:center;gap:11px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.dot{width:37px;height:37px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-size:18px}.itemmain{flex:1;min-width:0}.itemtitle{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.muted{color:var(--muted);font-size:12px;margin-top:4px}.amount{font-weight:750;white-space:nowrap}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;background:#101713f5;border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px;min-width:60px}.tabs button b{display:block;font-size:20px;margin-bottom:3px}.tabs button.active{color:var(--green)}button,.btn{cursor:pointer}.primary{background:var(--green);color:#082012;border:0;border-radius:13px;padding:13px 16px;font-weight:800}.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:12px;padding:11px 13px}.danger{color:var(--red)}input,select{width:100%;background:#0d130f;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--white);font:inherit;margin:6px 0 13px}label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid>div{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.chartbox canvas{width:100%;height:220px}.bar{height:9px;border-radius:20px;background:#29352d;overflow:hidden;margin-top:10px}.bar span{display:block;height:100%;background:var(--green);border-radius:20px}.note{font-size:12px;line-height:1.5;color:var(--muted)}.empty{text-align:center;padding:26px;color:var(--muted);background:var(--panel);border-radius:15px}.sectionhead{display:flex;justify-content:space-between;align-items:center}.sectionhead h2{margin:20px 0 12px}.modal{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:flex-end}.modal.open{display:flex}.sheet{background:#111914;border:1px solid var(--line);border-radius:23px 23px 0 0;padding:20px;width:100%;max-height:92vh;overflow:auto;padding-bottom:calc(22px + env(safe-area-inset-bottom))}.sheet h2{margin:0 0 16px}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{background:var(--panel2);border:0;color:white;border-radius:50%;width:35px;height:35px;font-size:20px}
+@media(min-width:650px){main{padding:24px}.hero{padding:26px}.big{font-size:42px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">FINANZPILOT</div><h1 id="pageTitle">Übersicht</h1></div><div class="pill">● Lokal gespeichert</div></div></header>
+<main>
+<section id="dashboard" class="view active">
+ <div class="hero"><div class="eyebrow">VERMÖGENSÜBERSICHT · DIESEN MONAT</div><div class="big" id="monthNet">0,00 €</div><div class="sub" id="monthCaption">Einnahmen minus Ausgaben</div></div>
+ <div class="grid">
+  <div class="card"><div class="label">Einnahmen gesamt</div><div class="value green" id="allIncome">0 €</div></div>
+  <div class="card"><div class="label">Ausgaben gesamt</div><div class="value red" id="allExpense">0 €</div></div>
+  <div class="card"><div class="label">Gesamtsaldo</div><div class="value" id="allBalance">0 €</div></div>
+  <div class="card"><div class="label">Geplante Sparrate / Monat</div><div class="value" id="monthlySave">500 €</div></div>
+ </div>
+ <div class="sectionhead"><h2>Letzte Buchungen</h2><button class="secondary" onclick="openEntry()">＋ Hinzufügen</button></div>
+ <div id="recent" class="list"></div>
+ <h2>Ausgaben nach Kategorie</h2><div id="categorySummary" class="list"></div>
+</section>
+<section id="transactions" class="view">
+ <div class="row"><div class="pill">Alle Buchungen</div><button class="primary" onclick="openEntry()">＋ Buchung</button></div>
+ <div style="margin:14px 0"><select id="filter" onchange="renderEntries()"><option value="all">Alle Buchungen</option><option value="income">Nur Einnahmen</option><option value="expense">Nur Ausgaben</option></select></div>
+ <div id="entries" class="list"></div>
+</section>
+<section id="forecast" class="view">
+ <div class="hero"><div class="eyebrow">MODELLRECHNUNG · DEIN ZIELVERMÖGEN</div><div class="big" id="futureTotal">0 €</div><div class="sub" id="futureCaption">Prognose nach 20 Jahren</div></div>
+ <div class="chartbox"><div class="row"><b>Vermögensentwicklung</b><span class="muted">Jahr für Jahr</span></div><canvas id="forecastChart"></canvas></div>
+ <h2>Deine Annahmen</h2>
+ <div class="card">
+  <label for="capital">Startkapital (€)</label><input id="capital" type="number" min="0" step="100" value="0">
+  <label for="saving">Monatlicher Sparbetrag (€)</label><input id="saving" type="number" min="0" step="25" value="500">
+  <label for="return">Durchschnittliche Rendite pro Jahr (%)</label><input id="return" type="number" min="0" max="30" step=".25" value="5">
+  <label for="years">Prognosezeitraum</label><select id="years"><option>5</option><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>35</option><option>40</option></select>
+  <button class="primary" style="width:100%" onclick="saveSettings()">Prognose aktualisieren</button>
+ </div>
+ <div class="grid" style="margin-top:12px"><div class="card"><div class="label">Eingezahlt (inkl. Startkapital)</div><div class="value" id="contributed">0 €</div></div><div class="card"><div class="label">Wertzuwachs im Modell</div><div class="value green" id="growth">0 €</div></div></div>
+ <p class="note">Vereinfachte Modellrechnung: konstante jährliche Rendite, monatlich umgerechnet, Einzahlungen jeweils zum Monatsende. Steuern, Gebühren und Inflation sind nicht berücksichtigt. Tatsächliche Renditen schwanken und sind nicht garantiert.</p>
+</section>
+<section id="settings" class="view">
+ <h2>Daten & Einstellungen</h2>
+ <div class="card">
+  <b>Lokale Datensicherung</b><p class="note">Deine Buchungen und Prognose-Einstellungen bleiben im lokalen Speicher dieses Browsers auf diesem Gerät. Es gibt keine Bankanbindung und keine Cloud-Synchronisierung.</p>
+  <div class="actions"><button class="secondary" onclick="exportData()">Daten exportieren</button><button class="secondary" onclick="document.getElementById('importFile').click()">Daten importieren</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+ </div>
+ <h2>Deine Daten</h2><div class="card"><div class="row"><span class="muted">Anzahl Buchungen</span><b id="entryCount">0</b></div><div class="row" style="margin-top:12px"><span class="muted">Speicherort</span><b>Dieses Gerät</b></div><button class="secondary danger" style="width:100%;margin-top:18px" onclick="clearData()">Alle Daten löschen</button></div>
+ <h2>Über FinanzPilot</h2><p class="note">FinanzPilot ist ein privater Einnahmen-Ausgaben-Tracker. Beträge werden in Euro angezeigt. Prüfe deine Backups regelmäßig, da Browserdaten bei Löschen der Website-Daten verloren gehen können.</p>
+</section>
+</main>
+<nav class="tabs">
+ <button class="active" data-tab="dashboard" onclick="tab('dashboard',this)"><b>⌂</b>Übersicht</button>
+ <button data-tab="transactions" onclick="tab('transactions',this)"><b>⇄</b>Buchungen</button>
+ <button data-tab="forecast" onclick="tab('forecast',this)"><b>⌁</b>Prognose</button>
+ <button data-tab="settings" onclick="tab('settings',this)"><b>⚙</b>Mehr</button>
+</nav>
+<div class="modal" id="entryModal" onclick="if(event.target===this)closeEntry()"><div class="sheet">
+ <div class="sheethead"><h2 id="modalTitle">Neue Buchung</h2><button class="close" onclick="closeEntry()">×</button></div>
+ <input id="entryId" type="hidden">
+ <label>Art</label><select id="kind"><option value="expense">Ausgabe</option><option value="income">Einnahme</option></select>
+ <label>Bezeichnung</label><input id="title" placeholder="z. B. Gehalt, Miete, Einkauf">
+ <div class="formgrid"><div><label>Betrag (€)</label><input id="amount" type="number" min=".01" step=".01" placeholder="0,00"></div><div><label>Datum</label><input id="date" type="date"></div></div>
+ <label>Kategorie</label><select id="category"><option>Wohnen</option><option>Lebensmittel</option><option>Mobilität</option><option>Freizeit</option><option>Gesundheit</option><option>Gehalt</option><option>Nebenverdienst</option><option>Sparen/Investieren</option><option>Verträge</option><option>Sonstiges</option></select>
+ <label>Notiz (optional)</label><input id="note" placeholder="Weitere Informationen">
+ <button class="primary" style="width:100%" onclick="saveEntry()">Buchung speichern</button>
+</div></div>
+<script>
+const KEY='finanzpilot-local-v1';
+const defaults={entries:[],settings:{capital:0,saving:500,rate:5,years:20}};
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+const euro=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function monthEntries(){let d=new Date();return state.entries.filter(x=>{let a=new Date(x.date+'T12:00:00');return a.getMonth()===d.getMonth()&&a.getFullYear()===d.getFullYear()})}
+function totals(list){return list.reduce((o,x)=>(o[x.kind]=(o[x.kind]||0)+Number(x.amount),o),{income:0,expense:0})}
+function entryHTML(x){return `<div class="item"><div class="dot">${x.kind==='income'?'↙':'↗'}</div><div class="itemmain"><div class="itemtitle">${esc(x.title)}</div><div class="muted">${esc(x.category)} · ${new Date(x.date+'T12:00:00').toLocaleDateString('de-DE')}</div></div><div class="amount ${x.kind==='income'?'green':'red'}">${x.kind==='income'?'+':'−'}${euro(x.amount)}</div><button class="secondary" style="padding:8px" onclick="editEntry('${x.id}')">⋯</button></div>`}
+function render(){
+ let all=totals(state.entries),m=totals(monthEntries());
+ document.getElementById('monthNet').textContent=euro(m.income-m.expense);
+ document.getElementById('monthCaption').textContent=`${euro(m.income)} Einnahmen · ${euro(m.expense)} Ausgaben`;
+ document.getElementById('allIncome').textContent=euro(all.income);document.getElementById('allExpense').textContent=euro(all.expense);document.getElementById('allBalance').textContent=euro(all.income-all.expense);document.getElementById('monthlySave').textContent=euro(state.settings.saving);
+ document.getElementById('recent').innerHTML=state.entries.length?state.entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(entryHTML).join(''):'<div class="empty">Noch keine Buchungen. Füge deine erste Einnahme oder Ausgabe hinzu.</div>';
+ let cats={};state.entries.filter(x=>x.kind==='expense').forEach(x=>cats[x.category]=(cats[x.category]||0)+Number(x.amount));
+ let pairs=Object.entries(cats).sort((a,b)=>b[1]-a[1]);document.getElementById('categorySummary').innerHTML=pairs.length?pairs.slice(0,6).map(([k,v])=>`<div class="card"><div class="row"><b>${esc(k)}</b><span>${euro(v)}</span></div></div>`).join(''):'<div class="empty">Noch keine Ausgaben erfasst.</div>';
+ document.getElementById('entryCount').textContent=state.entries.length;
+ renderEntries();renderForecast();
+}
+function renderEntries(){let f=document.getElementById('filter')?.value||'all';let arr=state.entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).filter(x=>f==='all'||x.kind===f);document.getElementById('entries').innerHTML=arr.length?arr.map(entryHTML).join(''):'<div class="empty">Keine passenden Buchungen.</div>'}
+function tab(id,el){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('pageTitle').textContent={dashboard:'Übersicht',transactions:'Buchungen',forecast:'Prognose',settings:'Mehr'}[id];if(id==='forecast')setTimeout(drawChart,30)}
+function openEntry(){document.getElementById('entryId').value='';document.getElementById('modalTitle').textContent='Neue Buchung';['title','amount','note'].forEach(id=>document.getElementById(id).value='');document.getElementById('date').value=new Date().toISOString().slice(0,10);document.getElementById('kind').value='expense';document.getElementById('category').value='Lebensmittel';document.getElementById('entryModal').classList.add('open')}
+function closeEntry(){document.getElementById('entryModal').classList.remove('open')}
+function saveEntry(){let title=document.getElementById('title').value.trim(),amount=Number(document.getElementById('amount').value);if(!title||!Number.isFinite(amount)||amount<=0){alert('Bitte Bezeichnung und einen gültigen Betrag eingeben.');return}let id=document.getElementById('entryId').value;let obj={id:id||crypto.randomUUID(),title,amount,kind:document.getElementById('kind').value,date:document.getElementById('date').value,category:document.getElementById('category').value,note:document.getElementById('note').value};if(id)state.entries=state.entries.map(x=>x.id===id?obj:x);else state.entries.push(obj);closeEntry();persist()}
+function editEntry(id){let x=state.entries.find(x=>x.id===id);if(!x)return;openEntry();document.getElementById('modalTitle').textContent='Buchung bearbeiten';Object.entries({entryId:x.id,title:x.title,amount:x.amount,kind:x.kind,date:x.date,category:x.category,note:x.note||''}).forEach(([k,v])=>document.getElementById(k).value=v);let old=document.querySelector('#entryModal .sheet .actions');let del=document.getElementById('deleteEntry');if(!del){del=document.createElement('button');del.id='deleteEntry';del.className='secondary danger';del.textContent='Buchung löschen';del.style='width:100%;margin-top:9px';document.querySelector('#entryModal .sheet').appendChild(del)}del.onclick=()=>{if(confirm('Diese Buchung wirklich löschen?')){state.entries=state.entries.filter(a=>a.id!==id);closeEntry();persist()}}}
+function saveSettings(){state.settings={capital:Math.max(0,Number(document.getElementById('capital').value)||0),saving:Math.max(0,Number(document.getElementById('saving').value)||0),rate:Math.min(30,Math.max(0,Number(document.getElementById('return').value)||0)),years:Number(document.getElementById('years').value)};persist();alert('Prognose aktualisiert.')}
+function projection(){let s=state.settings,r=Math.pow(1+s.rate/100,1/12)-1,arr=[];for(let y=0;y<=s.years;y++){let n=y*12,base=s.capital*Math.pow(1+r,n),contrib=r===0?s.saving*n:s.saving*(Math.pow(1+r,n)-1)/r;arr.push({year:y,value:base+contrib})}return arr}
+function renderForecast(){let s=state.settings;['capital','saving','return','years'].forEach((id,i)=>document.getElementById(id).value=[s.capital,s.saving,s.rate,s.years][i]);let p=projection(),end=p[p.length-1].value,paid=s.capital+s.saving*s.years*12;document.getElementById('futureTotal').textContent=euro(end);document.getElementById('futureCaption').textContent=`Prognose nach ${s.years} Jahren bei ${s.rate}% p. a.`;document.getElementById('contributed').textContent=euro(paid);document.getElementById('growth').textContent=euro(end-paid);setTimeout(drawChart,10)}
+function drawChart(){let c=document.getElementById('forecastChart');if(!c||!c.getClientRects().length)return;let w=c.clientWidth,h=220,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;let ctx=c.getContext('2d');ctx.scale(dpr,dpr);let p=projection(),max=Math.max(1,...p.map(x=>x.value))*1.08;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#34443a';ctx.fillStyle='#91a096';ctx.font='11px sans-serif';for(let i=0;i<4;i++){let y=12+i*(h-35)/3;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-5,y);ctx.stroke();ctx.fillText(euro(max*(1-i/3)).replace(',00 €',' €'),0,y+4)}let pts=p.map((v,i)=>({x:34+i*(w-43)/(p.length-1),y:12+(h-35)*(1-v.value/max)}));ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.strokeStyle='#61df91';ctx.lineWidth=3;ctx.stroke();ctx.lineTo(pts.at(-1).x,h-23);ctx.lineTo(pts[0].x,h-23);ctx.closePath();ctx.fillStyle='rgba(97,223,145,.13)';ctx.fill();ctx.fillStyle='#91a096';ctx.fillText('0',32,h-5);ctx.fillText(`${state.settings.years} J.`,w-38,h-5)}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='FinanzPilot-Backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.entries)||!x.settings)throw 0;state=x;persist();alert('Backup importiert.')}catch(err){alert('Datei ist kein gültiges FinanzPilot-Backup.')}};r.readAsText(f);e.target.value=''}
+function clearData(){if(confirm('Wirklich alle Buchungen und Einstellungen löschen? Vorher am besten ein Backup exportieren.')){state=structuredClone(defaults);persist()}}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+window.addEventListener('resize',drawChart);
+</script>
+</body></html>

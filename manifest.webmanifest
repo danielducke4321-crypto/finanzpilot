@@ -1,0 +1,10 @@
+{
+  "name": "FinanzPilot",
+  "short_name": "FinanzPilot",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d0b",
+  "theme_color": "#090d0b",
+  "description": "Privater Einnahmen-Ausgaben-Tracker mit Vermögensprognose",
+  "icons": []
+}
