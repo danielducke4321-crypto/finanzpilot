@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>ImmoKlar – Immobilien-Kaufassistent</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131d32;--panel2:#1b2944;--line:#2a3a58;--text:#eef3ff;--muted:#9eacc6;--accent:#8bb4ff;--green:#68d6a5;--red:#ff9292;--yellow:#f4cc78}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172746 0,transparent 42%),linear-gradient(145deg,#09101e,#101a2d 60%,#0b1020);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}header{padding:17px max(18px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0b1020e8;position:sticky;top:0;backdrop-filter:blur(16px);z-index:5}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px}
+main{max-width:1200px;margin:26px auto;padding:0 18px 56px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.hero h1{font-size:clamp(27px,4vw,39px);line-height:1.08;margin:7px 0 9px;letter-spacing:-1.3px}.hero p{margin:0;color:var(--muted);max-width:620px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);font-weight:750}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:#121c30;color:var(--muted);padding:10px 14px;border-radius:12px}.tab.active{background:#20385f;border-color:#527bb9;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}.card{background:linear-gradient(155deg,#152039,#111a2d);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 30px #0002;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+h2{font-size:18px;letter-spacing:-.3px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}.kpi{font-size:clamp(23px,3vw,30px);font-weight:850;letter-spacing:-.8px;margin-top:5px;overflow-wrap:anywhere}.muted{color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--yellow)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select{width:100%;background:#0b1425;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);outline:none;min-width:0}.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8bb4ff1c}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #293751;align-items:center}.row:last-child{border:0}.row span{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.primary{background:var(--accent);color:#071326;border:0;font-weight:800;padding:11px 16px;border-radius:11px}.secondary,.smallbtn{background:#202e49;color:var(--text);border:1px solid var(--line);padding:9px 12px;border-radius:10px}.danger{color:#ffb1b1;background:#321f2b;border-color:#593344}.primary:hover{filter:brightness(1.07)}.secondary:hover,.smallbtn:hover,.tab:hover{border-color:#6385ba}
+.hidden{display:none!important}.pill{display:inline-block;font-size:11px;padding:4px 9px;border-radius:20px;background:#20385f;color:#c5d9ff}.empty{padding:26px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.note{font-size:12px;color:var(--muted);margin:12px 0 0}.progress{height:9px;background:#263650;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--green);width:0}
+.property{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.property:last-child{border:0}.property-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;color:var(--muted);font-size:12px;font-weight:700}th,td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{padding-left:0}tr:last-child td{border-bottom:0}
+.notice{border:1px solid #6c5830;background:#2c2618;color:#f5d994;padding:12px 14px;border-radius:12px;font-size:13px;margin-top:12px}.successbox{border:1px solid #2e694f;background:#142b25;padding:12px 14px;border-radius:12px;margin-top:12px}.summarybox{background:#0c1628;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.fileinput{display:none}.foot{color:var(--muted);font-size:11px;margin-top:22px;text-align:center}
+@media(max-width:780px){header{position:static}.span-8,.span-6,.span-4{grid-column:span 12}.hero{display:block}.hero .primary{margin-top:15px}.fields{grid-template-columns:1fr}.property{align-items:flex-start;flex-direction:column}.property-actions{justify-content:flex-start}.card{padding:15px}main{margin-top:18px}}
+</style>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ImmoKlar">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+
+</head>
+<body>
+<header><div><div class="brand">Immo<span>Klar</span></div><div class="sub">Dein Immobilien-Kaufassistent · Version 3</div></div><div class="sub" id="appStatus">Lokal gespeichert · bereit</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Immobilien clever entscheiden</div><h1>Erst rechnen.<br>Dann richtig kaufen.</h1><p>Kaufnebenkosten, Finanzierung, laufende Belastung und Tilgung übersichtlich an einem Ort.</p></div><button type="button" class="primary" onclick="showTab('calculator')">＋ Immobilie berechnen</button></section>
+<nav>
+<button type="button" class="tab active" data-tab="dashboard" onclick="showTab('dashboard')">Übersicht</button>
+<button type="button" class="tab" data-tab="calculator" onclick="showTab('calculator')">Kaufrechner</button>
+<button type="button" class="tab" data-tab="properties" onclick="showTab('properties')">Meine Immobilien</button>
+<button type="button" class="tab" data-tab="compare" onclick="showTab('compare')">Vergleich</button>
+</nav>
+
+<section id="dashboard" class="view">
+<div class="grid">
+<div class="card span-4"><div class="eyebrow">Gespeicherte Objekte</div><div class="kpi" id="kpiCount">0</div><div class="muted">Deine Merkliste</div></div>
+<div class="card span-4"><div class="eyebrow">Niedrigster Kaufpreis</div><div class="kpi" id="kpiCheapest">–</div><div class="muted">Aus deinen gespeicherten Objekten</div></div>
+<div class="card span-4"><div class="eyebrow">Ø Kreditrate / Monat</div><div class="kpi" id="kpiRate">–</div><div class="muted">Ohne laufende Objektkosten</div></div>
+<div class="card span-8"><h2>Deine Merkliste</h2><div id="dashProperties"></div></div>
+<div class="card span-4"><h2>Daten sichern</h2><p class="muted">Deine Immobilien werden im Browser auf diesem Gerät gespeichert. Exportiere regelmäßig eine Sicherung, damit du sie beim Gerätewechsel mitnehmen kannst.</p><div class="actions"><button type="button" class="secondary" onclick="exportData()">Daten exportieren</button><button type="button" class="secondary" onclick="$('importFile').click()">Daten importieren</button><input id="importFile" class="fileinput" type="file" accept="application/json,.json" onchange="importData(event)"></div><div class="note" id="storageStatus">Speicherung wird geprüft …</div></div>
+<div class="card span-12"><h2>Vor dem Kauf prüfen</h2><div class="grid">
+<div class="span-4"><b>Finanzierung</b><p class="muted">Nicht nur die Rate betrachten: Eigenkapital, Zinsbindung, Anschlussfinanzierung und Rücklagen einplanen.</p></div>
+<div class="span-4"><b>Objektzustand</b><p class="muted">Dach, Heizung, Fenster, Elektrik, Feuchtigkeit, Energieausweis und bei Wohnungen die WEG-Unterlagen prüfen.</p></div>
+<div class="span-4"><b>Laufende Kosten</b><p class="muted">Hausgeld, Grundsteuer, Versicherungen, Instandhaltung, Energie und mögliche Sonderumlagen berücksichtigen.</p></div>
+</div></div>
+</div></section>
+
+<section id="calculator" class="view hidden">
+<div class="grid">
+<div class="card span-8">
+<h2 id="calcHeading">Kauf & Finanzierung</h2>
+<div class="fields">
+<div class="field"><label for="name">Bezeichnung / Adresse</label><input id="name" maxlength="100" placeholder="z. B. Eigentumswohnung Passau"></div>
+<div class="field"><label for="type">Immobilientyp</label><select id="type"><option>Wohnung</option><option>Einfamilienhaus</option><option>Reihenhaus</option><option>Doppelhaushälfte</option><option>Mehrfamilienhaus</option></select></div>
+<div class="field"><label for="price">Kaufpreis (€)</label><input id="price" type="number" min="0" step="1000" value="300000"></div>
+<div class="field"><label for="area">Wohnfläche (m²)</label><input id="area" type="number" min="0" step=".1" value="80"></div>
+<div class="field"><label for="equity">Verfügbares Eigenkapital (€)</label><input id="equity" type="number" min="0" step="1000" value="50000"></div>
+<div class="field"><label for="interest">Sollzins p. a. (%)</label><input id="interest" type="number" min="0" max="30" step=".05" value="3.5"></div>
+<div class="field"><label for="repayment">Anfängliche Tilgung (%)</label><input id="repayment" type="number" min="0" max="30" step=".1" value="2"></div>
+<div class="field"><label for="tax">Grunderwerbsteuer (%) · Bayern 3,5 %</label><input id="tax" type="number" min="0" max="20" step=".1" value="3.5"></div>
+<div class="field"><label for="notary">Notar & Grundbuch (%) · Schätzung</label><input id="notary" type="number" min="0" max="10" step=".1" value="2"></div>
+<div class="field"><label for="broker">Makler Käuferanteil (%)</label><input id="broker" type="number" min="0" max="20" step=".01" value="3.57"></div>
+<div class="field"><label for="renovation">Renovierung / Modernisierung (€)</label><input id="renovation" type="number" min="0" step="500" value="0"></div>
+<div class="field"><label for="moving">Umzug / Einrichtung (€)</label><input id="moving" type="number" min="0" step="100" value="0"></div>
+<div class="field"><label for="housegeld">Hausgeld / laufende Objektkosten monatlich (€)</label><input id="housegeld" type="number" min="0" step="10" value="0"></div>
+<div class="field"><label for="otherMonthly">Weitere Wohnkosten monatlich (€)</label><input id="otherMonthly" type="number" min="0" step="10" value="0"></div>
+<div class="field"><label for="special">Jährliche Sondertilgung (€)</label><input id="special" type="number" min="0" step="500" value="0"></div>
+<div class="field"><label for="years">Tilgungsplan (max. 40 Jahre)</label><input id="years" type="number" min="1" max="40" step="1" value="30"></div>
+</div>
+<div class="actions"><button type="button" class="primary" onclick="calculate()">Neu berechnen</button><button type="button" class="secondary" onclick="saveProperty()">＋ Immobilie speichern</button><button type="button" class="secondary" onclick="newCalculation()">Eingaben zurücksetzen</button></div>
+<p class="note">Bayern ist als Bundesland voreingestellt. Ändere die Steuer bei einem Kauf in einem anderen Bundesland. Makler- und Notarkosten sind individuelle Schätzwerte.</p>
+<div id="validation" aria-live="polite"></div>
+</div>
+<div class="card span-4">
+<h2>Deine Kaufrechnung</h2><div class="eyebrow">Gesamter Kapitalbedarf</div><div class="kpi" id="total">–</div>
+<div class="row"><span>Kaufpreis</span><b id="outPrice">–</b></div>
+<div class="row"><span>Kaufnebenkosten</span><b id="fees">–</b></div>
+<div class="row"><span>Renovierung & Umzug</span><b id="extras">–</b></div>
+<div class="row"><span>Benötigter Kredit*</span><b id="loan">–</b></div>
+<div class="row"><span>Preis pro m²</span><b id="sqm">–</b></div>
+<div class="summarybox"><div class="eyebrow">Monatliche Gesamtbelastung</div><div class="kpi good" id="monthlyTotal">–</div><div class="muted" style="font-size:12px">Kreditrate + Hausgeld + weitere Wohnkosten</div><div class="row"><span>Davon Kreditrate</span><b id="monthly">–</b></div><div class="row"><span>Hausgeld & weitere Kosten</span><b id="monthlyExtras">–</b></div></div>
+<div style="margin-top:15px"><div class="row"><span>Eigenkapital eingesetzt</span><b id="equityUsed">–</b></div><div class="row"><span>Eigenkapital übrig</span><b id="equityLeft">–</b></div><div class="row"><span>Eigenkapitalquote</span><b id="equityPct">–</b></div><div class="progress"><i id="equityBar"></i></div></div>
+<p class="note">*Vereinfachte Annahme: Das gesamte verfügbare Eigenkapital kann für den Kapitalbedarf eingesetzt werden. Banken verlangen häufig, dass zumindest die Kaufnebenkosten aus Eigenmitteln bezahlt werden.</p>
+</div>
+<div class="card span-12"><h2>Tilgungsplan & Restschuld</h2><div id="scheduleSummary" class="muted">Dein Tilgungsverlauf erscheint hier.</div><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Jahr</th><th>Restschuld Jahresende</th><th>Regulär getilgt</th><th>Zinsen im Jahr</th><th>Sondertilgung</th></tr></thead><tbody id="scheduleRows"></tbody></table></div><p class="note">Modellrechnung mit monatlicher Zinsberechnung und Sondertilgung jeweils am Jahresende. Es wird ein gleichbleibender Sollzins über den gesamten Zeitraum angenommen. Reale Darlehen können wegen Zinsbindung, Auszahlung, Gebühren und Vertragsregeln abweichen.</p></div>
+</div></section>
+
+<section id="properties" class="view hidden"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Meine gespeicherten Immobilien</h2><button type="button" class="primary" onclick="newCalculation();showTab('calculator')">＋ Neue Immobilie</button></div><div id="propertyList"></div></div></section>
+<section id="compare" class="view hidden"><div class="card"><h2>Immobilien vergleichen</h2><div id="compareList"></div><p class="note">Der Vergleich basiert auf deinen Eingaben. Zustand, Lage, Energieeffizienz, Hausgeld, Rücklagen und WEG-Unterlagen solltest du zusätzlich prüfen.</p></div></section>
+<div class="foot">ImmoKlar ist ein privater Planungskalkulator und ersetzt keine Finanzierungsberatung, Wertermittlung oder rechtliche Prüfung.</div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const euro=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number.isFinite(n)?n:0);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const fmtPct=n=>n.toLocaleString('de-DE',{maximumFractionDigits:1})+' %';
+const STORAGE='immoklar-properties-v3';
+function readSaved(){
+ try{
+  let raw=localStorage.getItem(STORAGE);
+  if(raw===null) raw=localStorage.getItem('immoklar-properties')||'[]';
+  const parsed=JSON.parse(raw);
+  return Array.isArray(parsed)?parsed.filter(x=>x&&typeof x==='object'&&Number(x.price)>=0):[];
+ }catch(e){return [];}
+}
+let properties=readSaved(),editingId=null,lastCalc=null;
+function persist(){
+ try{localStorage.setItem(STORAGE,JSON.stringify(properties));$('storageStatus').textContent='Speicherung aktiv · '+properties.length+' Objekt(e) lokal gespeichert';$('appStatus').textContent='Lokal gespeichert · bereit';return true;}
+ catch(e){$('storageStatus').textContent='Speicherung durch Browser blockiert – bitte Daten exportieren.';$('appStatus').textContent='Speicherung eingeschränkt';return false;}
+}
+function getCalc(){
+ const price=num('price'),tax=price*num('tax')/100,notary=price*num('notary')/100,broker=price*num('broker')/100;
+ const fees=tax+notary+broker,extras=num('renovation')+num('moving'),total=price+fees+extras,equity=num('equity');
+ const loan=Math.max(0,total-equity),interest=num('interest'),repayment=num('repayment');
+ const monthly=loan*(interest+repayment)/1200,monthlyExtras=num('housegeld')+num('otherMonthly'),area=num('area');
+ return {name:$('name').value.trim()||'Unbenannte Immobilie',type:$('type').value,price,area,equity,interest,repayment,special:num('special'),years:Math.min(40,Math.max(1,Math.round(num('years')||30))),taxRate:num('tax'),notaryRate:num('notary'),brokerRate:num('broker'),renovation:num('renovation'),moving:num('moving'),housegeld:num('housegeld'),otherMonthly:num('otherMonthly'),tax,notary,broker,fees,extras,total,loan,monthly,monthlyExtras,monthlyTotal:monthly+monthlyExtras,sqm:area?price/area:0};
+}
+function calculate(){
+ const c=getCalc();lastCalc=c;
+ $('total').textContent=euro(c.total);$('outPrice').textContent=euro(c.price);$('fees').textContent=euro(c.fees);$('extras').textContent=euro(c.extras);$('loan').textContent=euro(c.loan);$('sqm').textContent=c.sqm?euro(c.sqm):'–';
+ $('monthly').textContent=euro(c.monthly);$('monthlyExtras').textContent=euro(c.monthlyExtras);$('monthlyTotal').textContent=euro(c.monthlyTotal);
+ const used=Math.min(c.equity,c.total),left=Math.max(0,c.equity-c.total),pct=c.total?Math.min(100,c.equity/c.total*100):0;
+ $('equityUsed').textContent=euro(used);$('equityLeft').textContent=euro(left);$('equityPct').textContent=fmtPct(pct);$('equityBar').style.width=pct+'%';
+ let errors=[];
+ if(c.price<=0)errors.push('Bitte gib einen Kaufpreis größer als 0 € ein.');
+ if(c.interest>20||c.repayment>20)errors.push('Bitte prüfe Zins und Tilgung – der Wert wirkt ungewöhnlich hoch.');
+ if(c.years<1)errors.push('Der Tilgungszeitraum muss mindestens 1 Jahr betragen.');
+ $('validation').innerHTML=errors.length?'<div class="notice">'+errors.map(esc).join('<br>')+'</div>':'';
+ renderSchedule(c);
+ return c;
+}
+function renderSchedule(c){
+ const tbody=$('scheduleRows'),summary=$('scheduleSummary');
+ const rate=c.interest/1200,payment=c.monthly,limit=c.years*12;
+ let balance=c.loan,totalInterest=0,rows=[],paidOffMonth=null,regularPrincipalTotal=0,specialTotal=0;
+ if(balance<=.005){tbody.innerHTML='<tr><td colspan="5" class="muted">Kein Kredit erforderlich – dein Eigenkapital deckt den Kapitalbedarf.</td></tr>';summary.textContent='Du benötigst für diese Rechnung keinen Kredit.';return;}
+ if(payment<=balance*rate+0.000001 && balance>0){
+  tbody.innerHTML='<tr><td colspan="5" class="bad">Mit dieser Rate wird der Kredit nicht vollständig getilgt. Erhöhe die anfängliche Tilgung.</td></tr>';
+  summary.textContent='Die monatliche Rate deckt die Zinsen nicht ausreichend, um die Schuld zu reduzieren.';return;
+ }
+ for(let year=1;year<=c.years && balance>.005;year++){
+  let interestYear=0,principalYear=0,specialUsed=0;
+  for(let m=1;m<=12 && balance>.005;m++){
+   const interestMonth=balance*rate;
+   const due=Math.min(balance+interestMonth,payment);
+   const principal=Math.max(0,due-interestMonth);
+   balance=Math.max(0,balance-principal);
+   interestYear+=interestMonth;principalYear+=principal;
+   if(balance<=.005){balance=0;paidOffMonth=(year-1)*12+m;break;}
+  }
+  if(balance>.005&&c.special>0){specialUsed=Math.min(balance,c.special);balance-=specialUsed;}
+  totalInterest+=interestYear;regularPrincipalTotal+=principalYear;specialTotal+=specialUsed;
+  rows.push({year,balance,principal:principalYear,interest:interestYear,special:specialUsed});
+ }
+ tbody.innerHTML=rows.length?rows.map(r=>'<tr><td>'+r.year+'</td><td>'+euro(r.balance)+'</td><td>'+euro(r.principal)+'</td><td>'+euro(r.interest)+'</td><td>'+euro(r.special)+'</td></tr>').join(''):'<tr><td colspan="5">Keine Daten.</td></tr>';
+ const finalBalance=balance;
+ summary.innerHTML='Restschuld nach '+c.years+' Jahren: <b>'+euro(finalBalance)+'</b> · Zinsen im Zeitraum: <b>'+euro(totalInterest)+'</b> · Sondertilgungen: <b>'+euro(specialTotal)+'</b>'+(paidOffMonth?' · <span class="good">Vollständig getilgt nach ca. '+(paidOffMonth/12).toLocaleString('de-DE',{maximumFractionDigits:1})+' Jahren</span>':'');
+}
+function newCalculation(){
+ editingId=null;$('calcHeading').textContent='Kauf & Finanzierung';
+ ['name'].forEach(id=>$(id).value='');$('type').value='Wohnung';
+ const defaults={price:300000,area:80,equity:50000,interest:3.5,repayment:2,tax:3.5,notary:2,broker:3.57,renovation:0,moving:0,housegeld:0,otherMonthly:0,special:0,years:30};
+ Object.entries(defaults).forEach(([id,v])=>$(id).value=v);calculate();
+}
+function saveProperty(){
+ const c=calculate();
+ if(c.price<=0){alert('Bitte gib zuerst einen gültigen Kaufpreis ein.');return;}
+ if(editingId!==null){c.id=editingId;properties=properties.map(x=>x.id===editingId?c:x);editingId=null;$('calcHeading').textContent='Kauf & Finanzierung';}
+ else c.id=Date.now();
+ const idx=properties.findIndex(x=>x.id===c.id);
+ if(idx>=0)properties[idx]=c;else properties.push(c);
+ const ok=persist();render();
+ alert(ok?'Immobilie wurde gespeichert.':'Die Immobilie ist nur vorübergehend in dieser Sitzung verfügbar. Bitte exportiere deine Daten.');
+}
+function editProperty(id){
+ const x=properties.find(p=>p.id===id);if(!x)return;
+ editingId=id;$('calcHeading').textContent='Immobilie bearbeiten';
+ const map={name:'name',type:'type',price:'price',area:'area',equity:'equity',interest:'interest',repayment:'repayment',taxRate:'tax',notaryRate:'notary',brokerRate:'broker',renovation:'renovation',moving:'moving',housegeld:'housegeld',otherMonthly:'otherMonthly',special:'special',years:'years'};
+ Object.entries(map).forEach(([key,id2])=>{if(x[key]!==undefined)$(id2).value=x[key];});
+ showTab('calculator');calculate();
+}
+function removeProperty(id){
+ const x=properties.find(p=>p.id===id);if(!x)return;
+ if(!confirm('„'+x.name+'“ wirklich aus deiner Merkliste entfernen?'))return;
+ properties=properties.filter(p=>p.id!==id);persist();render();
+}
+function propertyHTML(x){
+ return '<div class="property"><div><b>'+esc(x.name)+'</b><div class="muted">'+esc(x.type||'Immobilie')+' · '+euro(x.price)+' · '+(x.area?x.area+' m²':'Fläche offen')+' · Gesamtbedarf '+euro(x.total)+'</div></div><div style="text-align:right"><b>'+euro(x.monthlyTotal??x.monthly)+'/Monat</b><div class="muted">geschätzte Gesamtbelastung</div><div class="property-actions"><button type="button" class="smallbtn" onclick="editProperty('+Number(x.id)+')">Bearbeiten</button><button type="button" class="smallbtn danger" onclick="removeProperty('+Number(x.id)+')">Entfernen</button></div></div></div>';
+}
+function render(){
+ $('kpiCount').textContent=properties.length;
+ $('kpiCheapest').textContent=properties.length?euro(Math.min(...properties.map(x=>Number(x.price)||0))):'–';
+ $('kpiRate').textContent=properties.length?euro(properties.reduce((a,x)=>a+Number(x.monthly||0),0)/properties.length):'–';
+ $('dashProperties').innerHTML=properties.length?properties.slice().sort((a,b)=>b.id-a.id).slice(0,4).map(propertyHTML).join(''):'<div class="empty">Noch keine Immobilien gespeichert.<br>Berechne ein Objekt und speichere es als Favorit.</div>';
+ $('propertyList').innerHTML=properties.length?properties.slice().sort((a,b)=>b.id-a.id).map(propertyHTML).join(''):'<div class="empty">Hier erscheinen deine gespeicherten Immobilien.</div>';
+ $('compareList').innerHTML=properties.length?'<div class="tablewrap"><table><thead><tr><th>Immobilie</th><th>Kaufpreis</th><th>Nebenkosten</th><th>Gesamtbedarf</th><th>Kredit</th><th>Rate/Monat</th><th>€/m²</th></tr></thead><tbody>'+properties.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+euro(x.price)+'</td><td>'+euro(x.fees||0)+'</td><td>'+euro(x.total||x.price)+'</td><td>'+euro(x.loan||0)+'</td><td>'+euro(x.monthlyTotal??x.monthly)+'</td><td>'+(x.sqm?euro(x.sqm):'–')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Speichere mindestens eine Immobilie, um sie hier zu sehen und zu vergleichen.</div>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showTab(t){
+ document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));
+ $(t).classList.remove('hidden');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));
+ if(t==='calculator')calculate();
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify({app:'ImmoKlar',version:3,exportedAt:new Date().toISOString(),properties},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='immoklar-sicherung.json';a.click();URL.revokeObjectURL(url);
+}
+function importData(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{try{const data=JSON.parse(reader.result);const list=Array.isArray(data)?data:data.properties;if(!Array.isArray(list))throw new Error('Ungültiges Format');if(!confirm('Import ersetzt deine bisher gespeicherte Immobilienliste. Fortfahren?'))return;properties=list.filter(x=>x&&typeof x==='object'&&Number(x.price)>=0).map((x,i)=>({...x,id:Number(x.id)||Date.now()+i}));persist();render();alert('Import abgeschlossen: '+properties.length+' Objekt(e).');}catch(e){alert('Datei konnte nicht importiert werden. Bitte eine ImmoKlar-JSON-Sicherung wählen.');}finally{event.target.value='';}};
+ reader.readAsText(file);
+}
+['price','area','equity','interest','repayment','tax','notary','broker','renovation','moving','housegeld','otherMonthly','special','years'].forEach(id=>$(id).addEventListener('input',calculate));
+calculate();render();persist();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("Offline-Speicherung konnte nicht aktiviert werden:", err);
+    });
+  });
+}
+</script>
+
+</body></html>
